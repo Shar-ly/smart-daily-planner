@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Daily Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script type="module" src="partner.js"></script>
+</head>
+<body>
+
+    <!-- ACCOUNT SCREEN: SHOWN BEFORE THE PLANNER -->
+    <section id="accountScreen" class="account-screen">
+        <div class="account-card">
+            <div class="account-logo">SDP</div>
+
+            <h1>Smart Daily Planner</h1>
+            <p class="account-intro">
+                Your day, beautifully organised.
+            </p>
+
+            <form id="accountForm">
+                <label for="authEmail">Email address</label>
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="authPassword">Password</label>
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" id="accountSubmit">
+                    Sign In
+                </button>
+            </form>
+
+            <p id="authStatus" class="status-message" role="status"></p>
+
+            <p id="accountSwitch" class="account-switch">
+                Need an account?
+                <a href="#" id="switchAccount">Create Account</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- THE APP REMAINS HIDDEN UNTIL SIGNED IN -->
+    <div id="appContent" class="app-container" hidden>
+
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>Smart Daily Planner</h1>
+                <p>Plan your day. Reach your goals.</p>
+            </div>
+
+            <button type="button" id="logoutButton" class="logout-button">
+                Sign Out
+            </button>
+        </header>
+
+        <section class="welcome-card">
+            <h2>Make today count ✨</h2>
+            <p>Small steps every day lead to big results.</p>
+        </section>
+
+        <!-- DAILY PROGRESS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <strong id="completedCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Remaining</span>
+                <strong id="remainingCount">0</strong>
+            </div>
+        </section>
+
+        <section class="progress-card">
+            <div class="progress-heading">
+                <h2>Daily Progress</h2>
+                <strong id="progressPercent">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <!-- PERSONAL PLANNER -->
+        <main class="planner-layout">
+            <section class="panel">
+                <h2>My Daily Tasks</h2>
+                <p class="section-description">
+                    Organise your personal schedule.
+                </p>
+
+                <label for="plannerDate">Choose a date</label>
+                <input type="date" id="plannerDate">
+
+                <form id="taskForm">
+                    <label for="taskInput">Task name</label>
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                        required
+                    >
+
+                    <label for="taskTime">Time</label>
+                    <input type="time" id="taskTime" required>
+
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory" required>
+                        <option value="Personal">Personal</option>
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Health">Health</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="submit">Add Task</button>
+                </form>
+
+                <p id="statusMessage" class="status-message" role="status"></p>
+            </section>
+
+            <section class="panel">
+                <div class="list-heading">
+                    <h2>Today's Schedule</h2>
+
+                    <label for="taskFilter" class="filter-label">
+                        Filter
+                    </label>
+                    <select id="taskFilter">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <p class="empty-message">Your tasks will appear here.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- SHARED PARTNER PLANNER -->
+        <section class="panel partner-panel">
+            <p class="eyebrow">PLAN TOGETHER</p>
+            <h2>Partner Planner 💗</h2>
+            <p class="section-description">
+                Create plans and share your schedule with your partner.
+            </p>
+
+            <form id="partnerPlanForm">
+                <label for="partnerPlanTitle">Plan title</label>
+                <input
+                    type="text"
+                    id="partnerPlanTitle"
+                    placeholder="e.g. Dinner together"
+                    required
+                >
+
+                <label for="partnerPlanDate">Date</label>
+                <input type="date" id="partnerPlanDate" required>
+
+                <label for="partnerPlanTime">Time</label>
+                <input type="time" id="partnerPlanTime">
+
+                <label for="partnerPlanLocation">Location</label>
+                <input
+                    type="text"
+                    id="partnerPlanLocation"
+                    placeholder="Where will you meet?"
+                >
+
+                <label for="partnerPlanAssigned">Plan for</label>
+                <select id="partnerPlanAssigned">
+                    <option value="Both">Both of us</option>
+                    <option value="Me">Me</option>
+                    <option value="Partner">My partner</option>
+                </select>
+
+                <label for="partnerPlanNotes">Notes</label>
+                <textarea
+                    id="partnerPlanNotes"
+                    rows="3"
+                    placeholder="Add any extra details"
+                ></textarea>
+
+                <button type="submit">Save Shared Plan</button>
+            </form>
+
+            <p id="partnerPlanStatus" class="status-message" role="status"></p>
+
+            <h3>Our Shared Plans</h3>
+            <div id="sharedPlansList" class="shared-plans-list">
+                <p class="empty-message">Your shared plans will appear here.</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>Smart Daily Planner</p>
+            <p>Plan with purpose. Live with balance. 💗</p>
+        </footer>
+
+    </div>
+</body>
+</html>

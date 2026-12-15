@@ -1,0 +1,512 @@
+/* SMART DAILY PLANNER — LUXURY PINK DESIGN */
+
+:root {
+    --pink: #d85b87;
+    --pink-dark: #ad3564;
+    --pink-light: #fff0f5;
+    --background: #fff8fb;
+    --white: #ffffff;
+    --text: #402b36;
+    --muted: #846f7b;
+    --border: #f0d8e3;
+    --green: #43866b;
+    --red: #c54f65;
+    --shadow: 0 8px 28px rgba(120, 45, 80, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 13px;
+    margin: 6px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(216, 91, 135, 0.12);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: var(--pink);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--pink-dark);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* ACCOUNT SCREEN */
+
+.account-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #fff0f5, #fce0ec, #f8c6dc);
+}
+
+.account-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 55px rgba(120, 45, 80, 0.15);
+}
+
+.account-logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.account-card h1 {
+    text-align: center;
+    font-size: 27px;
+    margin: 0;
+}
+
+.account-intro {
+    text-align: center;
+    color: var(--muted);
+    margin: 5px 0 28px;
+}
+
+.account-card form button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.account-switch {
+    text-align: center;
+    margin: 20px 0 0;
+    font-size: 14px;
+}
+
+.account-switch a {
+    color: var(--pink-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.account-switch a:hover {
+    text-decoration: underline;
+}
+
+/* MAIN APP */
+
+.app-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(120deg, #b43e70, #e77fa5);
+    box-shadow: var(--shadow);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+.app-header p {
+    margin: 5px 0 0;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.logout-button {
+    flex-shrink: 0;
+    background: white;
+    color: var(--pink-dark);
+}
+
+.logout-button:hover {
+    background: var(--pink-light);
+}
+
+.welcome-card {
+    margin: 24px 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.welcome-card h2 {
+    margin: 0 0 5px;
+}
+
+.welcome-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stat-card strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--pink-dark);
+    font-size: 30px;
+}
+
+.progress-card,
+.panel {
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress-heading h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+}
+
+.progress-heading strong {
+    color: var(--pink-dark);
+}
+
+.progress-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f6e5ed;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #d85b87, #f2a5c3);
+    transition: width 0.3s ease;
+}
+
+.planner-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-top: -8px;
+}
+
+#taskForm button,
+#partnerPlanForm button {
+    width: 100%;
+}
+
+.list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.list-heading h2 {
+    margin-bottom: 8px;
+}
+
+.filter-label {
+    margin-left: auto;
+}
+
+.list-heading select {
+    width: auto;
+    max-width: 160px;
+    margin: 0 0 10px;
+}
+
+.task-list,
+.shared-plans-list {
+    display: grid;
+    gap: 12px;
+}
+
+.task-item,
+.shared-plan-item {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fffafd;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.task-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 4px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--pink);
+}
+
+.task-details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-title {
+    font-weight: 700;
+}
+
+.task-item.completed .task-title {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.task-meta,
+.shared-plan-meta {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.delete-task-button,
+.delete-plan-button {
+    padding: 7px 10px;
+    background: #f9e6ec;
+    color: #a52e51;
+    font-size: 12px;
+}
+
+.delete-task-button:hover,
+.delete-plan-button:hover {
+    background: #f3cbd8;
+}
+
+.priority-high {
+    color: #c03955;
+    font-weight: 700;
+}
+
+.priority-medium {
+    color: #b57926;
+    font-weight: 700;
+}
+
+.priority-low {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.empty-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.partner-panel {
+    margin-top: 24px;
+}
+
+.partner-panel > .eyebrow {
+    color: var(--pink-dark);
+}
+
+.partner-panel h3 {
+    margin-top: 28px;
+}
+
+.status-message {
+    min-height: 20px;
+    overflow-wrap: anywhere;
+    color: var(--pink-dark);
+    font-size: 14px;
+}
+
+.app-footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.app-footer p {
+    margin: 4px;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 750px) {
+    .app-container {
+        padding: 14px;
+    }
+
+    .app-header {
+        padding: 22px;
+        align-items: flex-start;
+    }
+
+    .app-header h1 {
+        font-size: 25px;
+    }
+
+    .logout-button {
+        padding: 9px 12px;
+    }
+
+    .planner-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card span {
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+    }
+
+    .panel,
+    .progress-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .account-card {
+        padding: 25px 20px;
+    }
+
+    .app-header {
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .list-heading {
+        align-items: flex-start;
+    }
+
+    .filter-label {
+        margin-left: 0;
+    }
+}
